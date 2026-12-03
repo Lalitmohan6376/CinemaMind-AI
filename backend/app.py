@@ -40,7 +40,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = URL.create(
     username=os.getenv("MYSQL_USER"),
     password=os.getenv("MYSQL_PASSWORD"),
     host=os.getenv("MYSQL_HOST"),
-    port=int(os.getenv("MYSQL_PORT")),
+    port=int(os.getenv("MYSQL_PORT", 3306)),
     database=os.getenv("MYSQL_DATABASE")
 )
 
@@ -480,7 +480,7 @@ def poster_recommend():
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
-        port=5000,
+        port=int(os.getenv("PORT", 5000)),
         debug=False,
         use_reloader=False
     )

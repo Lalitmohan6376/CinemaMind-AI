@@ -1,14 +1,10 @@
 import os
 import faiss
 import numpy as np
-import pandas as pd
-
 from PIL import Image
-
 from tensorflow.keras.applications import MobileNetV2
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
-
-from sentence_transformers import SentenceTransformer
+from recommendation.shared import CsvRowStore, embed_texts
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -19,17 +15,15 @@ DATASET_PATH = os.path.join(POSTER_FOLDER, "poster_dataset_49990.csv")
 INDEX_PATH = os.path.join(POSTER_FOLDER, "poster_index.faiss")
 
 
-df = pd.read_csv(DATASET_PATH)
-index = faiss.read_index(INDEX_PATH)
+store = CsvRowStore(DATASET_PATH)
+index = faiss.read_index(INDEX_PATH, faiss.IO_FLAG_MMAP)
 
 image_model = MobileNetV2(weights="imagenet", include_top=False, pooling="avg")
-text_model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
 print("Poster recommendation system loaded successfully.")
 
 
 def create_image_embedding(image_path):
-
     image = Image.open(image_path).convert("RGB")
     image = image.resize((224, 224))
 
@@ -46,20 +40,11 @@ def create_image_embedding(image_path):
 
 
 def create_text_embedding(title, genre, overview):
-
     text = "Title: " + str(title) + " Genre: " + str(genre) + " Overview: " + str(overview)
-
-    embedding = text_model.encode(
-        [text],
-        convert_to_numpy=True,
-        normalize_embeddings=True
-    )
-
-    return embedding.astype("float32")
+    return embed_texts([text])
 
 
 def recommend_posters(image_path, title="", genre="", overview=""):
-
     image_embedding = create_image_embedding(image_path)
 
     search_results = min(100, index.ntotal)
@@ -69,16 +54,17 @@ def recommend_posters(image_path, title="", genre="", overview=""):
         search_results
     )
 
+    valid_indices = [int(image_indexes[0][pos]) for pos in range(search_results)]
+    rows = store.get_rows(valid_indices)
+
     candidates = []
 
     for position in range(search_results):
+        poster_index = int(image_indexes[0][position])
+        movie = rows.get(poster_index)
 
-        poster_index = image_indexes[0][position]
-
-        if poster_index == -1 or poster_index >= len(df):
+        if movie is None:
             continue
-
-        movie = df.iloc[poster_index]
 
         movie_title = str(movie["title"]).strip()
         movie_genre = str(movie["genre"]).strip()
@@ -93,15 +79,13 @@ def recommend_posters(image_path, title="", genre="", overview=""):
             "url": movie_url
         })
 
-
     has_text = (
         str(title).strip() or
         str(genre).strip() or
         str(overview).strip()
     )
 
-    if has_text:
-
+    if has_text and candidates:
         query_embedding = create_text_embedding(
             title,
             genre,
@@ -109,21 +93,15 @@ def recommend_posters(image_path, title="", genre="", overview=""):
         )
 
         movie_texts = []
-
         for movie in candidates:
-            text = "Title: " + movie["title"] + " Genre: " + movie["genre"] + " Overview: " + movie["overview"]
+            text = "Title: " + movie["title"] + " Genre: " + movie["genre"] + " Overview: " + movie["overview"][:300]
             movie_texts.append(text)
 
-        text_embeddings = text_model.encode(
-            movie_texts,
-            convert_to_numpy=True,
-            normalize_embeddings=True
-        )
+        text_embeddings = embed_texts(movie_texts)
 
         text_scores = np.dot(text_embeddings, query_embedding[0])
 
         for position in range(len(candidates)):
-
             image_score = candidates[position]["image_score"]
             text_score = float(text_scores[position])
 
@@ -131,12 +109,9 @@ def recommend_posters(image_path, title="", genre="", overview=""):
                 0.60 * image_score +
                 0.40 * text_score
             )
-
     else:
-
         for movie in candidates:
             movie["score"] = movie["image_score"]
-
 
     candidates.sort(
         key=lambda movie: movie["score"],
@@ -146,7 +121,6 @@ def recommend_posters(image_path, title="", genre="", overview=""):
     recommendations = []
 
     for movie in candidates[:70]:
-
         result = {
             "rank": len(recommendations) + 1,
             "score": round(movie["score"], 4),

@@ -1,16 +1,18 @@
-import pickle
-import numpy as np
+import os
 import joblib
 import keras
+import numpy as np
 
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELS_DIR = os.path.join(BASE_DIR, "models")
 
 model = keras.models.load_model(
-    "models/movie_revenue_model.keras",
+    os.path.join(MODELS_DIR, "movie_revenue_model.keras"),
     compile=False
 )
 
-
-scaler = joblib.load("models/movie_revenue_scaler.pkl")
+scaler = joblib.load(os.path.join(MODELS_DIR, "movie_revenue_scaler.pkl"))
 
 
 def predict_revenue(
@@ -22,7 +24,6 @@ def predict_revenue(
     year,
     month
 ):
-
     vote_count = np.log1p(vote_count)
     budget = np.log1p(budget)
     popularity = np.log1p(popularity)

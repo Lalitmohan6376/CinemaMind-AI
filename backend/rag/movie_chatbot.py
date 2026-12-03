@@ -4,7 +4,8 @@ import json
 from dotenv import load_dotenv
 from groq import Groq
 
-from recommendation.movie_recommendation import df, index, model
+from recommendation.movie_recommendation import store, index
+from recommendation.shared import embed_texts
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,16 +66,19 @@ If the answer is short, fewer points are allowed.
 
 def retrieve_movie(question):
 
-    embedding = model.encode([question], normalize_embeddings=True)
+    embedding = embed_texts([question])
 
     scores, indexes = index.search(embedding, 1)
 
-    movie_index = indexes[0][0]
+    movie_index = int(indexes[0][0])
 
-    if movie_index == -1 or movie_index >= len(df):
+    if movie_index == -1 or movie_index >= len(store):
         return None
 
-    movie = df.iloc[movie_index]
+    movie = store.get_row(movie_index)
+
+    if movie is None:
+        return None
 
     title = str(movie["title"]).strip()
     genre = str(movie["genre"]).strip()

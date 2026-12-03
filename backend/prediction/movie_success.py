@@ -1,14 +1,20 @@
-import numpy as np
+import os
 import joblib
 import keras
+import numpy as np
 
 
-model = keras.models.load_model("models/movie_success_model.keras", compile=False)
-scaler = joblib.load("models/movie_success_scaler.pkl")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELS_DIR = os.path.join(BASE_DIR, "models")
+
+model = keras.models.load_model(
+    os.path.join(MODELS_DIR, "movie_success_model.keras"),
+    compile=False
+)
+scaler = joblib.load(os.path.join(MODELS_DIR, "movie_success_scaler.pkl"))
 
 
 def success_predict(vote_average, vote_count, runtime, budget, popularity, year, month):
-
     budget_per_runtime = budget / (runtime + 1)
     popularity_per_vote = popularity / (vote_count + 1)
 

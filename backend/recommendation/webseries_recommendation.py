@@ -1,8 +1,6 @@
 import os
-import pandas as pd
 import faiss
-
-from sentence_transformers import SentenceTransformer
+from recommendation.shared import CsvRowStore, embed_texts
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -13,36 +11,34 @@ dataset_path = os.path.join(DATA_FOLDER, "web_series_dataset.csv")
 index_path = os.path.join(DATA_FOLDER, "webseries_index")
 
 
-df = pd.read_csv(dataset_path)
-index = faiss.read_index(index_path)
-
-model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+store = CsvRowStore(dataset_path)
+index = faiss.read_index(index_path, faiss.IO_FLAG_MMAP)
 
 print("Web series recommendation system loaded successfully.")
 
 
 def recommend_webseries(title, genre, overview):
-
     query = "Title: " + title + " Genre: " + genre + " Overview: " + overview
 
-    embedding = model.encode([query], normalize_embeddings=True)
+    embedding = embed_texts([query])
 
     search_results = min(500, index.ntotal)
 
     scores, indexes = index.search(embedding, search_results)
+
+    valid_indices = [int(indexes[0][pos]) for pos in range(search_results)]
+    rows = store.get_rows(valid_indices)
 
     recommendations = []
 
     input_title = title.lower().strip()
 
     for position in range(search_results):
+        i = int(indexes[0][position])
+        series = rows.get(i)
 
-        i = indexes[0][position]
-
-        if i == -1:
+        if series is None:
             continue
-
-        series = df.iloc[i]
 
         series_title = str(series["title"]).strip()
         series_genre = str(series["genre"]).strip()

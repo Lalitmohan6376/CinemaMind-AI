@@ -1,7 +1,6 @@
 import os
-import pandas as pd
 import faiss
-from sentence_transformers import SentenceTransformer
+from recommendation.shared import CsvRowStore, embed_texts
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -12,43 +11,39 @@ dataset_path = os.path.join(ANIME_FOLDER, "final_anime_dataset.csv")
 index_path = os.path.join(ANIME_FOLDER, "anime_index")
 
 
-df = pd.read_csv(dataset_path)
-index = faiss.read_index(index_path)
-model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+store = CsvRowStore(dataset_path)
+index = faiss.read_index(index_path, faiss.IO_FLAG_MMAP)
 
 print("Anime recommender loaded successfully.")
 
 
 def recommend_anime(title, genre, overview):
-
     query = "Title: " + title + " Genre: " + genre + " Overview: " + overview
 
-    embedding = model.encode([query], normalize_embeddings=True)
+    embedding = embed_texts([query])
 
-    scores, indexes = index.search(embedding, 500)
+    search_results = min(500, index.ntotal)
+    scores, indexes = index.search(embedding, search_results)
+
+    valid_indices = [int(indexes[0][pos]) for pos in range(search_results)]
+    rows = store.get_rows(valid_indices)
 
     normal_matches = []
     franchise_matches = []
 
     input_title = title.lower().strip()
 
-    for position in range(500):
+    for position in range(search_results):
+        i = int(indexes[0][position])
+        anime = rows.get(i)
 
-        i = indexes[0][position]
-
-        if i == -1:
+        if anime is None:
             continue
 
-        anime = df.iloc[i]
-
-        anime_title = str(anime["title"]) if pd.notna(anime["title"]) else ""
-        anime_overview = str(anime["overview"]) if pd.notna(anime["overview"]) else ""
-        anime_url = str(anime["url"]) if pd.notna(anime["url"]) else ""
-        anime_genre = str(anime["genre"]) if pd.notna(anime["genre"]) else "Unknown"
-
-        anime_title = anime_title.strip()
-        anime_overview = anime_overview.strip()
-        anime_url = anime_url.strip()
+        anime_title = str(anime["title"]).strip()
+        anime_overview = str(anime["overview"]).strip()
+        anime_url = str(anime["url"]).strip()
+        anime_genre = str(anime["genre"]).strip() or "Unknown"
 
         if anime_title.lower() == input_title:
             continue

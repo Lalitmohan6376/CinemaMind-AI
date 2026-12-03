@@ -1,27 +1,27 @@
+import os
 import pickle
-import numpy as np
 import re
-
-
+import numpy as np
+import keras
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 
-import keras
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELS_DIR = os.path.join(BASE_DIR, "models")
 
 model = keras.models.load_model(
-    "models\sentiment_bilstm_fixed.keras",
+    os.path.join(MODELS_DIR, "sentiment_bilstm_fixed.keras"),
     compile=False
 )
 
-with open("models/tokenizer.pkl", "rb") as file:
+with open(os.path.join(MODELS_DIR, "tokenizer.pkl"), "rb") as file:
     tokenizer = pickle.load(file)
 
-with open("models/label_encoder.pkl", "rb") as file:
+with open(os.path.join(MODELS_DIR, "label_encoder.pkl"), "rb") as file:
     encoder = pickle.load(file)
 
 
 def clean_text(text):
-
     text = str(text).lower()
     text = re.sub(r"<.*?>", " ", text)
     text = re.sub(r"http\S+|www\S+", " ", text)
@@ -32,7 +32,6 @@ def clean_text(text):
 
 
 def predict_review(review):
-
     review = clean_text(review)
 
     sequence = tokenizer.texts_to_sequences([review])

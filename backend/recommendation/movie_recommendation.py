@@ -1,7 +1,6 @@
 import os
-import pandas as pd
 import faiss
-from sentence_transformers import SentenceTransformer
+from recommendation.shared import CsvRowStore, embed_texts
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -14,15 +13,13 @@ index_path = os.path.join(MOVIE_FOLDER, "movie_index.faiss")
 PLACEHOLDER_URL = "https://res.cloudinary.com/fj9gmyig/image/upload/v1784981983/noposter_clju4t.jpg"
 
 
-df = pd.read_csv(dataset_path)
-index = faiss.read_index(index_path)
-model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+store = CsvRowStore(dataset_path)
+index = faiss.read_index(index_path, faiss.IO_FLAG_MMAP)
 
 print("Movie recommendation system loaded successfully.")
 
 
 def get_poster_url(url):
-
     url = str(url).strip()
 
     if url.startswith("http://") or url.startswith("https://"):
@@ -35,15 +32,13 @@ def get_poster_url(url):
 
 
 def get_genres(genre):
-
     genres = str(genre).lower().split(",")
     clean_genres = set()
 
-    for genre in genres:
-        genre = genre.strip()
-
-        if genre:
-            clean_genres.add(genre)
+    for item in genres:
+        item = item.strip()
+        if item:
+            clean_genres.add(item)
 
     return clean_genres
 
@@ -53,14 +48,16 @@ def get_score(movie):
 
 
 def recommend_movies(title, genre, overview):
-
     query = "Title: " + str(title) + " Genre: " + str(genre) + " Overview: " + str(overview)
 
-    embedding = model.encode([query], normalize_embeddings=True)
+    embedding = embed_texts([query])
 
     search_results = min(200, index.ntotal)
 
     scores, indexes = index.search(embedding, search_results)
+
+    valid_indices = [int(indexes[0][pos]) for pos in range(search_results)]
+    rows = store.get_rows(valid_indices)
 
     recommendations = []
 
@@ -70,13 +67,11 @@ def recommend_movies(title, genre, overview):
     seen_titles = set()
 
     for position in range(search_results):
+        movie_index = int(indexes[0][position])
+        movie = rows.get(movie_index)
 
-        movie_index = indexes[0][position]
-
-        if movie_index == -1 or movie_index >= len(df):
+        if movie is None:
             continue
-
-        movie = df.iloc[movie_index]
 
         movie_title = str(movie["title"]).strip()
         movie_genre = str(movie["genre"]).strip()
