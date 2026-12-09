@@ -1,241 +1,206 @@
-# 🎬 CinemaMind AI — Intelligent Entertainment
+# 🎬 CinemaMind AI — Intelligent Entertainment Platform
 
 <p align="center">
   <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80" alt="CinemaMind AI Banner" width="100%" style="border-radius: 12px; max-height: 400px; object-fit: cover;" />
 </p>
 
 <p align="center">
-  <strong>Next-Generation AI Recommendation, Deep Learning Analytics, and Visual Search Engine for Movies, Anime, and Web Series.</strong>
+  <strong>AI-Powered Recommendation, Deep Learning Analytics, and Visual Search Platform for Movies, Anime, and Web Series.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19.0-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/Vite-8.0-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Flask-API-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
-  <img src="https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Machine_Learning-0F766E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Machine Learning" />
+  <img src="https://img.shields.io/badge/Deep_Learning-7C3AED?style=for-the-badge&logo=keras&logoColor=white" alt="Deep Learning" />
+  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+  <img src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white" alt="Keras" />
+  <img src="https://img.shields.io/badge/Sentence_Transformers-F59E0B?style=for-the-badge&logo=huggingface&logoColor=black" alt="Sentence Transformers" />
   <img src="https://img.shields.io/badge/FAISS-Vector_Search-00599C?style=for-the-badge&logo=meta&logoColor=white" alt="FAISS" />
-  <img src="https://img.shields.io/badge/TailwindCSS-v4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="TailwindCSS" />
-  <img src="https://img.shields.io/badge/Git_LFS-Supported-F05032?style=for-the-badge&logo=git-lfs&logoColor=white" alt="Git LFS" />
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
 </p>
 
 ---
 
 ## 🌟 Overview
 
-**CinemaMind AI** is an end-to-end full-stack artificial intelligence platform engineered for cinema enthusiasts, creators, and industry analysts. By fusing state-of-the-art **deep learning neural networks**, **FAISS vector embeddings**, and **transformer NLP models** with an ultra-sleek, glassmorphic cinema UI, CinemaMind AI delivers personalized discovery, commercial box office forecasting, and sentiment intelligence.
+**CinemaMind AI** is a full-stack artificial intelligence platform for movie, anime, and web series discovery and analytics. It combines **Machine Learning**, **Deep Learning (TensorFlow & Keras)**, **Sentence Transformers**, and **FAISS Vector Search** with a responsive **React, HTML, CSS** frontend and **Flask** backend to deliver semantic recommendations, box office predictions, sentiment analysis, visual poster search, and AI chat assistance.
 
 ---
 
 ## ✨ Key Features
 
-| Feature | Description | Tech Powerhouse |
+| Feature | Description | Core Technology |
 | :--- | :--- | :--- |
-| 🍿 **Movie Recommendations** | Hybrid semantic vector search & content-based filtering across a 1M+ movie corpus. | `FAISS` + `Sentence-Transformers` |
-| 🌸 **Anime Discovery Studio** | Specialized otaku recommendation engine categorized by genres, themes, and emotional tone. | Vector Cosine Distance + TF-IDF |
-| 📺 **Web Series Hub** | Deep multi-season web series intelligence with tailored curated suggestions. | Vector Embedding Indices |
-| 💰 **Box Office Revenue Prediction** | Deep regression neural network predicting international lifetime box office gross. | `TensorFlow` / `Keras` DNN |
-| 🏆 **Commercial Success Classifier** | Probability classification system labeling prospective titles as *Blockbuster Hit*, *Average*, or *Flop*. | Deep Classifier + Feature Scaler |
-| 🎭 **Review Sentiment Analysis** | Dual-channel sentiment valence scoring (Positive vs. Negative) on long-form viewer critique. | `Bi-LSTM` Neural Network + Tokenizer |
-| 🖼️ **Poster-Based Visual Search** | Reverse image and visual aesthetic recommendation matching cinematic styles via embeddings. | Vector Vision Matching |
-| 📝 **Synopsis Summarizer** | AI-driven distillation engine transforming sprawling narrative plots into crisp elevator pitches. | NLP Summarizer Pipeline |
-| 🤖 **Interactive Cinema Assistant** | Real-time cinematic companion answering film trivia, recommendations, and lore. | RAG Assistant + Context Buffer |
-| 📊 **Executive Analytics Dashboard** | Telemetry and analytics hub for monitoring user engagement and recommendation metrics. | Live Health & Real-time Metrics |
-
----
-
-## 🏗️ Architecture
-
-```
-                    ┌──────────────────────────────────────────────┐
-                    │          CinemaMind AI Frontend             │
-                    │    (React 19 + Vite + Tailwind CSS v4)      │
-                    │       Glassmorphic Luxury Dark UI           │
-                    └──────────────────────┬───────────────────────┘
-                                           │  REST API Calls
-                                           ▼
-                    ┌──────────────────────────────────────────────┐
-                    │             Flask Python Backend             │
-                    │           (app.py - Modular API)             │
-                    └──────┬───────────────┬───────────────┬───────┘
-                           │               │               │
-            ┌──────────────┴──────┐ ┌──────┴──────┐ ┌──────┴──────────────┐
-            │   Machine Learning  │ │  FAISS Vector│ │    MySQL Database   │
-            │   & Deep Networks   │ │  Embeddings │ │     & SQLAlchemy     │
-            │  - Bi-LSTM NLP      │ │  - Movies   │ │  - User Sessions     │
-            │  - Keras Regression │ │  - Anime    │ │  - Predictions Log   │
-            │  - Success Classif. │ │  - Posters  │ │  - Sentiment History │
-            └─────────────────────┘ └─────────────┘ └──────────────────────┘
-```
+| 🍿 **Movie Recommendations** | Semantic search and genre-aware ranking across 1M+ movies. | `Sentence Transformers` + `FAISS` |
+| 🌸 **Anime Discovery Studio** | Story and theme-based anime recommendations with franchise grouping. | `Sentence Transformers` + `FAISS` |
+| 📺 **Web Series Matcher** | Multi-season series discovery matched by plot and genre embeddings. | `Sentence Transformers` + `FAISS` |
+| 🖼️ **Poster Visual Search** | Upload any movie poster to find visually and thematically similar films. | `MobileNetV2` (`Keras`) + `FAISS` |
+| 💰 **Box Office Revenue Prediction** | Deep regression model predicting lifetime box office gross. | `TensorFlow` / `Keras` + `Scikit-learn` |
+| 🏆 **Movie Success Classifier** | Predicts whether a film will perform as *Hit*, *Average*, or *Flop*. | `TensorFlow` / `Keras` Classifier |
+| 🎭 **Review Sentiment Analysis** | Analyzes viewer reviews and classifies sentiment as *Positive* or *Negative*. | `Bi-LSTM` (`TensorFlow` / `Keras`) |
+| 📝 **Overview Summarization** | Condenses long movie synopses into crisp summaries. | `Groq LLM API` |
+| 🤖 **AI Cinema Concierge** | Context-aware RAG chatbot for plot breakdowns and recommendations. | `FAISS` Retrieval + `Groq API` |
+| 📊 **Engine Telemetry & Feedback** | Live system pipeline overview and community review/rating storage. | `React` + `Flask` + `MySQL` |
 
 ---
 
 ## 🛠️ Technology Stack
 
-### 🎨 Frontend
-* **Core Framework:** [React 19](https://react.dev/) & [Vite 8](https://vite.dev/)
-* **Routing:** [React Router v7](https://reactrouter.com/)
-* **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + Custom Glassmorphism System
-* **Icons:** Bespoke SVG Cinematic Icon System
-* **UI Features:** Command Palette (`Ctrl+K`), Interactive Star Rating, Reactive Toasts, Infinite Sliders
+### 🧠 AI, Machine Learning & Deep Learning
+* **Language:** Python
+* **Deep Learning:** TensorFlow & Keras (Bi-LSTM NLP, Regression & Classification Neural Networks, MobileNetV2)
+* **Machine Learning & Data:** Scikit-learn, Pandas, NumPy, Joblib
+* **Embeddings & Vector Search:** Sentence Transformers (`BAAI/bge-small-en-v1.5` / FastEmbed), FAISS
+* **LLM & RAG:** Groq API
 
-### 🧠 Backend & Machine Learning
-* **Web Framework:** [Flask](https://flask.palletsprojects.com/) + [Flask-CORS](https://flask-cors.readthedocs.io/)
-* **Deep Learning:** [TensorFlow 2.x / Keras](https://www.tensorflow.org/) (Bi-LSTM, Sequential Neural Nets)
-* **High-Speed Vector Search:** [Meta FAISS (Facebook AI Similarity Search)](https://github.com/facebookresearch/faiss)
-* **NLP & Text Embeddings:** [Sentence-Transformers](https://www.sbert.net/) & [scikit-learn](https://scikit-learn.org/)
-* **Data Processing:** [Pandas](https://pandas.pydata.org/) & [NumPy](https://numpy.org/)
-* **Database ORM:** [SQLAlchemy](https://www.sqlalchemy.org/) + PyMySQL
+### ⚙️ Backend & Database
+* **Backend Framework:** Flask, Flask-CORS, Gunicorn
+* **Database:** MySQL (with SQLAlchemy ORM & local SQLite fallback)
+
+### 🎨 Frontend
+* **Core:** React, JavaScript, HTML, CSS
+* **Routing & UI:** React Router, Responsive CSS, Theme Switcher, Animations
 
 ---
 
-## 📁 Project Directory Structure
+## 🏗️ System Architecture
+
+```
+                    ┌──────────────────────────────────────────┐
+                    │           CinemaMind AI Frontend         │
+                    │          (React • HTML • CSS)            │
+                    └────────────────────┬─────────────────────┘
+                                         │ REST API
+                                         ▼
+                    ┌──────────────────────────────────────────┐
+                    │          Flask Backend (app.py)          │
+                    └───────┬────────────┬────────────┬────────┘
+                            │            │            │
+            ┌───────────────┴───┐ ┌──────┴──────┐ ┌───┴────────────────┐
+            │ Deep Learning &   │ │ Sentence    │ │   MySQL Database   │
+            │ Machine Learning  │ │ Transformers│ │   (SQLAlchemy)     │
+            │ • Bi-LSTM (Keras) │ │ & FAISS     │ │ • Review History   │
+            │ • Revenue DNN     │ │ • Movies    │ │ • Predictions Log  │
+            │ • Success Model   │ │ • Anime     │ │ • User Feedback    │
+            │ • MobileNetV2     │ │ • Series    │ └────────────────────┘
+            └───────────────────┘ └─────────────┘
+```
+
+---
+
+## 📁 Project Structure
 
 ```plaintext
 CinemaMind-AI/
-├── backend/                        # Flask AI API server
-│   ├── indexes/                    # FAISS vector stores & datasets
-│   │   ├── Anime_data/             # Anime datasets & index
-│   │   ├── movies_data/            # 1M movies FAISS vector index
-│   │   ├── poster_data/            # Visual poster embeddings
-│   │   └── webseries_data/         # Web series embeddings
-│   ├── models/                     # Trained Keras neural networks & scalers
-│   │   ├── sentiment_bilstm.keras  # Bi-LSTM review sentiment model
-│   │   ├── movie_revenue_model.keras # Box office regression model
-│   │   └── movie_success_model.keras # Commercial success classifier
-│   ├── prediction/                 # Inference pipelines (revenue, success, sentiment, overview)
-│   ├── rag/                        # Retrieval-Augmented Generation chatbot
-│   ├── recommendation/             # Vector similarity matchers
-│   ├── tables/                     # SQLAlchemy relational schemas
-│   ├── app.py                      # Flask master server
+├── backend/                        # Flask API & ML inference server
+│   ├── indexes/                    # FAISS vector indexes & CSV datasets
+│   │   ├── Anime_data/
+│   │   ├── movies_data/
+│   │   ├── poster_data/
+│   │   └── webseries_data/
+│   ├── models/                     # Trained Keras models, scalers & tokenizers
+│   ├── prediction/                 # Sentiment, revenue, success & overview pipelines
+│   ├── rag/                        # RAG movie chatbot
+│   ├── recommendation/             # Movie, anime, web series & poster recommenders
+│   ├── tables/                     # SQLAlchemy database models
+│   ├── app.py                      # Flask server entry point
 │   └── requirements.txt            # Python dependencies
-├── Datasets/                       # Curated datasets (Movie 1M, Revenue, Posters, Series)
-├── frontend/                       # React 19 single-page application
-│   ├── src/
-│   │   ├── components/             # Reusable UI elements (Navbar, Footer, Icons, Toast, Modal)
-│   │   ├── constants/              # Global application config & routes
-│   │   ├── pages/                  # CinemaMind view studios
-│   │   │   ├── Home.jsx            # Dynamic Hero & Showcase
-│   │   │   ├── MovieRecommendation.jsx
-│   │   │   ├── AnimeRecommendation.jsx
-│   │   │   ├── WebSeriesRecommendation.jsx
-│   │   │   ├── MovieRevenue.jsx    # Box office lab
-│   │   │   ├── MovieSuccess.jsx    # Classification lab
-│   │   │   ├── MovieReviewAnalysis.jsx # Sentiment lab
-│   │   │   ├── PosterRecommendation.jsx # Visual lab
-│   │   │   ├── OverviewSummarization.jsx # Synopsis studio
-│   │   │   ├── Dashboard.jsx       # Analytics hub
-│   │   │   └── Feedback.jsx        # User review portal
-│   │   ├── App.jsx                 # Master routes & layout
-│   │   └── index.css               # Unified luxury dark theme
-│   ├── package.json
-│   └── vite.config.js
-├── Notebooks/                      # Jupyter research & training notebooks
-├── .gitattributes                  # Git LFS tracking configuration
-├── .gitignore                      # Git exclusion rules
-└── README.md                       # Documentation
+├── Datasets/                       # Raw and processed training datasets
+├── frontend/                       # React, HTML & CSS web application
+│   └── src/
+│       ├── components/             # Navbar, Footer, Chatbot, SearchModal, Icons, Toast
+│       ├── constants/              # Route & studio configuration
+│       └── pages/                  # Discovery, AI Studio, Dashboard & Feedback pages
+├── Notebooks/                      # Jupyter Notebooks for model training & indexing
+└── README.md                       # Project documentation
 ```
 
 ---
 
 ## 🚀 Quick Start Guide
 
-### 1️⃣ Prerequisites
-* **Python:** 3.10 or higher
-* **Node.js:** v18.0.0 or higher (npm v9+)
-* **Git & Git LFS:** Installed on your machine ([Download Git LFS](https://git-lfs.com/))
-* **MySQL:** Running instance (local or cloud)
-
-### 2️⃣ Clone Repository
+### 1️⃣ Clone Repository
 ```bash
 git clone https://github.com/Lalitmohan6376/CinemaMind-AI.git
 cd CinemaMind-AI
 git lfs pull
 ```
 
----
+### 2️⃣ Backend Setup (Python & Flask)
+```bash
+cd backend
+python -m venv venv
 
-### 3️⃣ Backend Setup
-1. Navigate to the backend directory and set up a virtual environment:
-   ```bash
-   cd backend
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
 
-2. Install required Python packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
+pip install -r requirements.txt
+```
 
-3. Configure your environment variables by creating a `.env` file in `backend/`:
-   ```env
-   MYSQL_USER=your_mysql_user
-   MYSQL_PASSWORD=your_mysql_password
-   MYSQL_HOST=localhost
-   MYSQL_PORT=3306
-   MYSQL_DATABASE=cinemamind_db
-   ```
+Create `backend/.env` (see `backend/.env.example`):
+```env
+MYSQL_USER=your_mysql_user
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_DATABASE=cinemamind_ai
+GROQ_API_KEY=your_groq_api_key
+```
 
-4. Start the Flask application:
-   ```bash
-   python app.py
-   ```
-   *The backend will boot up at `http://localhost:5000`.*
+Run the Flask server:
+```bash
+python app.py
+```
+*Backend runs on `http://localhost:5000`.*
 
----
-
-### 4️⃣ Frontend Setup
-1. Open a new terminal and navigate to the frontend directory:
-   ```bash
-   cd frontend
-   npm install
-   ```
-
-2. Launch the Vite development server:
-   ```bash
-   npm run dev
-   ```
-   *Open your browser and navigate to `http://localhost:5173`.*
+### 3️⃣ Frontend Setup (React, HTML & CSS)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*Frontend runs on `http://localhost:5173`.*
 
 ---
 
-## 📡 API Endpoints Summary
+## 📡 API Endpoints
 
 | Method | Endpoint | Description |
 | :---: | :--- | :--- |
-| `POST` | `/recommend_movie` | Fetches hybrid recommendations based on title, genre, and overview. |
-| `POST` | `/recommend_anime` | Generates anime recommendations filtered by themes and genres. |
-| `POST` | `/recommend_webseries` | Retrieves relevant multi-season web series. |
-| `POST` | `/predict_revenue` | Computes estimated worldwide box office revenue ($USD). |
-| `POST` | `/predict_success` | Predicts commercial performance tier (*Hit*, *Average*, *Flop*). |
-| `POST` | `/predict_review` | Analyzes viewer review sentiment with confidence score. |
-| `POST` | `/recommend_posters` | Searches visually similar films via poster embeddings. |
-| `POST` | `/summarize_overview` | Generates condensed summary from raw narrative plot. |
-| `POST` | `/movie_chatbot` | Context-aware AI assistant responses. |
+| `GET` | `/health` | Backend health and status check |
+| `POST` | `/movie-recommend` | Semantic movie recommendations |
+| `POST` | `/anime-recommend` | Theme & genre-based anime recommendations |
+| `POST` | `/webseries-recommend` | Web series similarity matching |
+| `POST` | `/poster-recommend` | Visual & text hybrid poster search |
+| `POST` | `/review` | Bi-LSTM sentiment classification |
+| `POST` | `/revenue` | Box office revenue prediction |
+| `POST` | `/sucess` | Commercial success classification (*Hit / Average / Flop*) |
+| `POST` | `/overview` | AI plot overview summarization |
+| `POST` | `/chat` | RAG movie chatbot assistant |
+| `POST` | `/feedback` | Save user ratings & feedback |
 
 ---
 
 ## 🤝 Contributing
 
-Contributions, bug reports, and feature suggestions are welcome!
-1. **Fork** the Project.
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the Branch (`git push origin feature/AmazingFeature`).
-5. Open a **Pull Request**.
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m "Add AmazingFeature"`).
+4. Push to the branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
 
 ---
 
 ## 📄 License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
-
----
+Distributed under the **MIT License**.
 
 <p align="center">
-  Built with ❤️ for Film Enthusiasts & AI Engineers by <a href="https://github.com/Lalitmohan6376"><strong>Lalit Mohan</strong></a>.
+  Built with ❤️ by <a href="https://github.com/Lalitmohan6376"><strong>Lalit Mohan</strong></a>
 </p>
