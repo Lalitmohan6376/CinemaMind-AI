@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import {
   Film,
   Popcorn,
@@ -8,110 +8,124 @@ import {
   Target,
   FileText,
   MessageSquare,
-  Sparkles,
-  ArrowRight,
-  BarChart3
+  BarChart3,
+  Cpu,
+  Zap,
+  Check
 } from "../components/Icons";
 import "./Dashboard.css";
 
 const statistics = [
-  { icon: Film, value: "1,000,000+", label: "Indexed Feature Films", color: "violet" },
-  { icon: Popcorn, value: "176,000+", label: "Anime & OVA Series", color: "pink" },
-  { icon: Tv, value: "55,000+", label: "Television & Web Shows", color: "cyan" },
-  { icon: Image, value: "50,000+", label: "Vector Poster Embeddings", color: "amber" }
+  { icon: Film, value: "1,000,590", label: "Indexed Feature Films", color: "crimson" },
+  { icon: Popcorn, value: "136,391", label: "Anime & OVA Series", color: "pink" },
+  { icon: Tv, value: "45,213", label: "Television & Web Shows", color: "emerald" },
+  { icon: Image, value: "49,990", label: "Visual Poster Vectors", color: "amber" }
 ];
 
-const recommendationHub = [
+const telemetryEngines = [
   {
     icon: Film,
-    title: "Movie Semantic AI",
-    desc: "Uncover cinema based on nuanced plot descriptions, themes, and narrative atmosphere.",
-    path: "/movie-ai",
-    badge: "Semantic Search",
-    color: "violet"
+    title: "Movie FAISS Engine",
+    group: "vector",
+    metric: "384-Dim MMAP",
+    status: "Active",
+    detail: "IndexFlatIP cosine retrieval across 1,000,590 movie profiles with memory-mapped CSV row store.",
+    color: "crimson"
   },
   {
     icon: Popcorn,
-    title: "Anime Discovery AI",
-    desc: "Explore anime matching your exact taste across shonen, psychological, and fantasy.",
-    path: "/anime-ai",
-    badge: "Anime Lab",
+    title: "Anime Vector Store",
+    group: "vector",
+    metric: "384-Dim MMAP",
+    status: "Active",
+    detail: "Shared FastEmbed BGE-small-en-v1.5 pipeline with franchise & theme separation.",
     color: "pink"
   },
   {
     icon: Tv,
     title: "Web Series Matcher",
-    desc: "Discover multi-episode television series tailored to your pacing preferences.",
-    path: "/webseries-ai",
-    badge: "Streaming",
-    color: "cyan"
+    group: "vector",
+    metric: "384-Dim MMAP",
+    status: "Active",
+    detail: "Episodic plot embedding search tuned for multi-season story pacing.",
+    color: "emerald"
   },
   {
     icon: Image,
-    title: "Poster Vision Search",
-    desc: "Computer vision algorithm mapping aesthetic posters to visually similar films.",
-    path: "/poster-ai",
-    badge: "Vision",
-    color: "rose"
-  }
-];
-
-const aiStudioTools = [
+    title: "MobileNetV2 Poster Vision",
+    group: "vector",
+    metric: "1280-Dim Hybrid",
+    status: "Active",
+    detail: "Visual feature extraction fused with 40% semantic metadata re-ranking.",
+    color: "amber"
+  },
+  {
+    icon: MessageSquare,
+    title: "Bi-LSTM Sentiment NLP",
+    group: "neural",
+    metric: "Keras Sequence",
+    status: "Active",
+    detail: "200-token padded review classifier evaluating positive vs. negative audience sentiment.",
+    color: "plum"
+  },
   {
     icon: DollarSign,
-    title: "Box Office Revenue Prediction",
-    desc: "Multi-variate regression model estimating global theatrical revenue based on production budgets and release months.",
-    path: "/movie-revenue",
-    badge: "Regression",
+    title: "Box Office Revenue DNN",
+    group: "neural",
+    metric: "12-Feature Scaler",
+    status: "Active",
+    detail: "Log-scaled deep regression predicting international theatrical gross.",
     color: "emerald"
   },
   {
     icon: Target,
-    title: "Movie Success Classifier",
-    desc: "Classify upcoming cinema projects into Hit, Average, or Flop categories using supervised machine learning.",
-    path: "/movie-success",
-    badge: "Classification",
+    title: "Success Classifier",
+    group: "neural",
+    metric: "3-Class Softmax",
+    status: "Active",
+    detail: "Classifies film economics into Hit, Average, or Flop outcomes.",
     color: "amber"
   },
   {
     icon: FileText,
-    title: "Overview Summarization",
-    desc: "Condense long movie descriptions into clean, high-impact premises ready for pitch decks and quick reads.",
-    path: "/overview-summarization",
-    badge: "NLP Summary",
-    color: "blue"
-  },
-  {
-    icon: MessageSquare,
-    title: "Audience Sentiment NLP",
-    desc: "Evaluate emotional valence and critical perception from written movie reviews using text analysis.",
-    path: "/movie-review-analysis",
-    badge: "Sentiment",
-    color: "purple"
+    title: "Groq Synopsis & RAG",
+    group: "neural",
+    metric: "Cloud LLM API",
+    status: "Active",
+    detail: "Low-latency summarization & conversational movie synthesis powered by Groq.",
+    color: "crimson"
   }
 ];
 
+const filterTabs = [
+  { id: "all", label: "All Pipelines (8)" },
+  { id: "vector", label: "FAISS Vector Engines (4)" },
+  { id: "neural", label: "Neural & LLM Models (4)" }
+];
+
 function Dashboard() {
-  const navigate = useNavigate();
+  const [activeFilter, setActiveFilter] = useState("all");
+
+  const visibleEngines = telemetryEngines.filter(
+    (item) => activeFilter === "all" || item.group === activeFilter
+  );
 
   return (
     <div className="dashboard-page-v2">
       <main className="dashboard-container-v2">
-        {/* Header */}
         <section className="dashboard-hero-v2">
           <div className="dashboard-badge-v2">
             <BarChart3 size={14} />
-            <span>CENTRAL COMMAND & ANALYTICS</span>
+            <span>SYSTEM TELEMETRY & MODEL MONITOR</span>
           </div>
           <h1>
-            CinemaMind <span className="dash-gradient-text">Studio Dashboard</span>
+            CinemaMind <span className="dash-gradient-text">Engine Telemetry</span>
           </h1>
           <p>
-            Monitor recommendation indexing, launch specialized ML models, and explore the entire entertainment intelligence suite.
+            Inspect live corpus capacity, FAISS memory-mapped vector indices, and deep neural model health across the platform.
           </p>
         </section>
 
-        {/* Live Metrics Grid */}
         <section className="dashboard-stats-grid">
           {statistics.map((stat, idx) => {
             const StatIcon = stat.icon;
@@ -124,44 +138,56 @@ function Dashboard() {
                   <strong>{stat.value}</strong>
                   <span>{stat.label}</span>
                 </div>
-                <div className="stat-glow-line" />
               </div>
             );
           })}
         </section>
 
-        {/* Discovery Launchpad */}
         <section className="dashboard-section-block">
-          <div className="section-header-row">
+          <div className="telemetry-toolbar">
             <div>
-              <span className="section-eyebrow">DISCOVERY ENGINES</span>
-              <h2>Semantic Recommendation Hub</h2>
-              <p>Natural language and computer vision recommendation pipelines.</p>
+              <span className="section-eyebrow">ARCHITECTURE INVENTORY</span>
+              <h2>Active Model Pipelines</h2>
+            </div>
+
+            <div className="telemetry-filter-bar">
+              {filterTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`telemetry-filter-btn ${activeFilter === tab.id ? "active" : ""}`}
+                  onClick={() => setActiveFilter(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="engines-grid">
-            {recommendationHub.map((engine) => {
+          <div className="telemetry-grid">
+            {visibleEngines.map((engine) => {
               const EngineIcon = engine.icon;
               return (
-                <div
-                  key={engine.title}
-                  className={`engine-card ${engine.color}`}
-                  onClick={() => navigate(engine.path)}
-                >
-                  <div className="engine-card-top">
+                <div key={engine.title} className={`telemetry-card ${engine.color}`}>
+                  <div className="telemetry-card-top">
                     <div className="engine-icon-box">
-                      <EngineIcon size={22} />
+                      <EngineIcon size={20} />
                     </div>
-                    <span className="engine-badge">{engine.badge}</span>
+                    <span className="engine-badge">{engine.metric}</span>
                   </div>
 
                   <h3>{engine.title}</h3>
-                  <p>{engine.desc}</p>
+                  <p>{engine.detail}</p>
 
-                  <div className="engine-card-footer">
-                    <span>Launch Engine</span>
-                    <ArrowRight size={15} />
+                  <div className="telemetry-status-row">
+                    <span className="telemetry-active-pill">
+                      <Check size={12} />
+                      <span>{engine.status}</span>
+                    </span>
+                    <span className="telemetry-mode-note">
+                      <Zap size={12} />
+                      <span>Ready</span>
+                    </span>
                   </div>
                 </div>
               );
@@ -169,64 +195,18 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* AI Studio Predictive Models */}
-        <section className="dashboard-section-block">
-          <div className="section-header-row">
-            <div>
-              <span className="section-eyebrow">MACHINE LEARNING</span>
-              <h2>AI Studio Predictive Models</h2>
-              <p>Specialized regression, classification, and summarization networks.</p>
-            </div>
-          </div>
-
-          <div className="studio-tools-grid">
-            {aiStudioTools.map((tool) => {
-              const ToolIcon = tool.icon;
-              return (
-                <div
-                  key={tool.title}
-                  className={`studio-tool-card ${tool.color}`}
-                  onClick={() => navigate(tool.path)}
-                >
-                  <div className="studio-tool-icon-wrap">
-                    <ToolIcon size={24} />
-                  </div>
-
-                  <div className="studio-tool-info">
-                    <div className="tool-title-badge">
-                      <h3>{tool.title}</h3>
-                      <span className="tool-badge-pill">{tool.badge}</span>
-                    </div>
-                    <p>{tool.desc}</p>
-
-                    <div className="tool-action-link">
-                      <span>Open Model Workspace</span>
-                      <ArrowRight size={14} />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* System Health Strip */}
         <section className="system-health-banner">
           <div className="health-left">
             <span className="status-live-dot" />
             <div>
-              <strong>Neural Engine Cluster: Optimal</strong>
-              <span>Average response time: &lt; 320ms • All models operational</span>
+              <strong>Runtime Memory Architecture: Optimized</strong>
+              <span>Shared FastEmbed ONNX • Memory-mapped FAISS indices • On-disk byte-offset CSV lookup</span>
             </div>
           </div>
-          <button
-            type="button"
-            className="health-chat-trigger"
-            onClick={() => window.dispatchEvent(new CustomEvent("open-chatbot"))}
-          >
-            <Sparkles size={16} />
-            <span>Consult Assistant</span>
-          </button>
+          <div className="health-spec-pill">
+            <Cpu size={15} />
+            <span>8 / 8 Pipelines Online</span>
+          </div>
         </section>
       </main>
     </div>

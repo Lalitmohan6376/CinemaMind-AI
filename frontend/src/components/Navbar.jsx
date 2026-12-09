@@ -10,14 +10,25 @@ import {
   Sparkles,
   ChevronDown,
   Search,
-  X
+  X,
+  Palette,
+  MessageSquare,
+  Compass
 } from "./Icons";
 import { studioItems } from "../constants/studioItems";
+
+const colorThemes = [
+  { id: "velvet", label: "Velvet Crimson" },
+  { id: "emerald", label: "Emerald Noir" },
+  { id: "copper", label: "Amber Copper" },
+  { id: "amethyst", label: "Amethyst Dusk" }
+];
 
 export function Navbar({ onOpenSearch }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [studioOpen, setStudioOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [themeIndex, setThemeIndex] = useState(0);
   const location = useLocation();
 
   useEffect(() => {
@@ -28,21 +39,32 @@ export function Navbar({ onOpenSearch }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const activeTheme = colorThemes[themeIndex].id;
+    if (activeTheme === "velvet") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", activeTheme);
+    }
+  }, [themeIndex]);
+
+  const cycleTheme = () => {
+    setThemeIndex((prev) => (prev + 1) % colorThemes.length);
+  };
+
   const closeMenu = () => {
     setMenuOpen(false);
     setStudioOpen(false);
   };
 
-  const isStudioPage = studioItems.some(item => item.path === location.pathname);
+  const isStudioPage = studioItems.some((item) => item.path === location.pathname);
 
   return (
     <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
       <div className="nav-inner">
-        {/* Brand */}
         <Link to="/" className="brand" onClick={closeMenu}>
           <div className="brand-icon-wrap">
             <Clapperboard size={22} className="brand-svg" />
-            <span className="brand-glow-ring" />
           </div>
           <div className="brand-text-group">
             <span className="brand-name">
@@ -52,7 +74,6 @@ export function Navbar({ onOpenSearch }) {
           </div>
         </Link>
 
-        {/* Desktop Links */}
         <div className="desktop-nav">
           <Link
             to="/"
@@ -101,7 +122,6 @@ export function Navbar({ onOpenSearch }) {
             <span>Dashboard</span>
           </Link>
 
-          {/* Studio Dropdown */}
           <div className="studio-wrapper" onMouseLeave={() => setStudioOpen(false)}>
             <button
               type="button"
@@ -163,16 +183,26 @@ export function Navbar({ onOpenSearch }) {
           </Link>
         </div>
 
-        {/* Quick Search and Mobile Toggle */}
         <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-cycle-btn"
+            onClick={cycleTheme}
+            title={`Switch color palette (${colorThemes[themeIndex].label})`}
+          >
+            <span className="theme-swatch-dot" />
+            <Palette size={14} />
+            <span className="theme-cycle-label">{colorThemes[themeIndex].label}</span>
+          </button>
+
           <button
             type="button"
             className="search-trigger-btn"
             onClick={onOpenSearch}
-            title="Search features (Ctrl+K)"
+            title="Quick jump (Ctrl+K)"
           >
             <Search size={15} />
-            <span className="search-trigger-label">Quick Search</span>
+            <span className="search-trigger-label">Quick Jump</span>
             <kbd className="search-kbd">⌘K</kbd>
           </button>
 
@@ -182,6 +212,7 @@ export function Navbar({ onOpenSearch }) {
           </div>
 
           <button
+            type="button"
             className={`hamburger ${menuOpen ? "open" : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation menu"
@@ -197,7 +228,6 @@ export function Navbar({ onOpenSearch }) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {menuOpen && (
         <div className="mobile-menu">
           <button
@@ -208,36 +238,45 @@ export function Navbar({ onOpenSearch }) {
               onOpenSearch();
             }}
           >
+            <span>Quick Jump to Any Tool...</span>
             <Search size={16} />
-            <span>Search CinemaMind...</span>
-            <kbd>Ctrl+K</kbd>
           </button>
 
-          <Link to="/" onClick={closeMenu} className="mobile-nav-link">
-            <span>🏠 Home</span>
+          <Link to="/" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/" ? "active" : ""}`}>
+            <Compass size={16} />
+            <span>Home</span>
           </Link>
-          <Link to="/movie-ai" onClick={closeMenu} className="mobile-nav-link">
-            <span>🎬 Movie AI</span>
+          <Link to="/movie-ai" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/movie-ai" ? "active" : ""}`}>
+            <Film size={16} />
+            <span>Movie AI</span>
           </Link>
-          <Link to="/anime-ai" onClick={closeMenu} className="mobile-nav-link">
-            <span>🍿 Anime AI</span>
+          <Link to="/anime-ai" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/anime-ai" ? "active" : ""}`}>
+            <Popcorn size={16} />
+            <span>Anime AI</span>
           </Link>
-          <Link to="/webseries-ai" onClick={closeMenu} className="mobile-nav-link">
-            <span>📺 Web Series AI</span>
+          <Link to="/webseries-ai" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/webseries-ai" ? "active" : ""}`}>
+            <Tv size={16} />
+            <span>Web Series AI</span>
           </Link>
-          <Link to="/poster-ai" onClick={closeMenu} className="mobile-nav-link">
-            <span>🖼️ Poster AI Vision</span>
+          <Link to="/poster-ai" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/poster-ai" ? "active" : ""}`}>
+            <Image size={16} />
+            <span>Poster AI Vision</span>
           </Link>
-          <Link to="/dashboard" onClick={closeMenu} className="mobile-nav-link">
-            <span>📊 Dashboard</span>
+          <Link to="/dashboard" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/dashboard" ? "active" : ""}`}>
+            <BarChart3 size={16} />
+            <span>Dashboard Telemetry</span>
           </Link>
 
           <div className="mobile-studio-group">
             <button
+              type="button"
               className="mobile-studio-button"
               onClick={() => setStudioOpen(!studioOpen)}
             >
-              <span>✨ AI Studio Models</span>
+              <span className="mobile-studio-title">
+                <Sparkles size={16} />
+                <span>AI Studio Models</span>
+              </span>
               <ChevronDown size={16} className={`chevron-svg ${studioOpen ? "rotate-up" : ""}`} />
             </button>
 
@@ -248,17 +287,19 @@ export function Navbar({ onOpenSearch }) {
                     key={item.path}
                     to={item.path}
                     onClick={closeMenu}
-                    className="mobile-studio-item"
+                    className={`mobile-studio-item ${location.pathname === item.path ? "active" : ""}`}
                   >
                     <span>{item.title}</span>
+                    <span className="dropdown-badge">{item.badge}</span>
                   </Link>
                 ))}
               </div>
             )}
           </div>
 
-          <Link to="/feedback" onClick={closeMenu} className="mobile-nav-link">
-            <span>💭 Feedback & Ratings</span>
+          <Link to="/feedback" onClick={closeMenu} className={`mobile-nav-link ${location.pathname === "/feedback" ? "active" : ""}`}>
+            <MessageSquare size={16} />
+            <span>Feedback & Ratings</span>
           </Link>
         </div>
       )}

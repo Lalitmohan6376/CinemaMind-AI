@@ -3,9 +3,9 @@
 .poster-page-v2 {
   min-height: 100vh;
   padding: 40px 24px 90px;
-  background: radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.12), transparent 30%),
-    radial-gradient(circle at 90% 20%, rgba(139, 92, 246, 0.12), transparent 35%),
-    #070710;
+  background: radial-gradient(circle at 12% 10%, rgba(244, 63, 94, 0.14), transparent 32%),
+    radial-gradient(circle at 88% 20%, rgba(249, 115, 22, 0.12), transparent 35%),
+    #100a0d;
   color: #ffffff;
 }
 
@@ -385,6 +385,12 @@
 }
 
 @media (max-width: 600px) {
+  .poster-page-v2 {
+    padding: 24px 16px 64px;
+  }
+  .poster-composer-panel {
+    padding: 20px;
+  }
   .poster-action-bar {
     flex-direction: column;
     gap: 16px;

@@ -3,9 +3,9 @@
 .anime-page-v2 {
   min-height: 100vh;
   padding: 40px 24px 90px;
-  background: radial-gradient(circle at 10% 10%, rgba(236, 72, 153, 0.12), transparent 30%),
-              radial-gradient(circle at 90% 20%, rgba(139, 92, 246, 0.12), transparent 35%),
-              #090812;
+  background: radial-gradient(circle at 12% 10%, rgba(236, 72, 153, 0.14), transparent 32%),
+              radial-gradient(circle at 88% 20%, rgba(244, 63, 94, 0.1), transparent 35%),
+              #100912;
   color: #ffffff;
 }
 
@@ -263,6 +263,13 @@
 @media (max-width: 580px) {
   .anime-page-v2 {
     padding: 24px 16px 60px;
+  }
+  .anime-composer-card {
+    padding: 20px;
+  }
+  .anime-composer-card input,
+  .anime-composer-card textarea {
+    font-size: 16px;
   }
   .anime-cards-grid {
     grid-template-columns: 1fr;

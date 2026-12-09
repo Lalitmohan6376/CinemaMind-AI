@@ -3,9 +3,9 @@
 .financial-page-v2 {
   min-height: 100vh;
   padding: 40px 24px 90px;
-  background: radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.12), transparent 30%),
-              radial-gradient(circle at 90% 20%, rgba(245, 158, 11, 0.1), transparent 35%),
-              #070912;
+  background: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 32%),
+              radial-gradient(circle at 88% 20%, rgba(245, 158, 11, 0.12), transparent 35%),
+              #08100c;
   color: #ffffff;
 }
 
@@ -80,13 +80,21 @@
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .preset-btn:hover {
   background: rgba(16, 185, 129, 0.22);
   border-color: rgba(16, 185, 129, 0.45);
   color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.preset-btn:active {
+  background: linear-gradient(135deg, #10b981, #f59e0b);
+  border-color: transparent;
+  color: #08100c;
+  transform: scale(0.95);
 }
 
 .financial-layout-grid {
@@ -314,8 +322,19 @@
 }
 
 @media (max-width: 600px) {
-  .form-fields-grid {
+  .financial-page-v2 {
+    padding: 24px 16px 64px;
+  }
+  .financial-composer-card,
+  .financial-output-card {
+    padding: 20px;
+  }
+  .form-fields-grid,
+  .financial-kpi-grid {
     grid-template-columns: 1fr;
+  }
+  .metric-value-huge {
+    font-size: 36px;
   }
 }
 

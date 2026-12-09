@@ -10,7 +10,6 @@ import {
   TrendingUp,
   Star,
   Target,
-  DollarSign,
   Zap,
   Check,
   Compass,
@@ -64,17 +63,31 @@ const trendingShowcase = [
   }
 ];
 
-const quickTasteChips = [
-  { label: "🌌 Cosmic Sci-Fi", path: "/movie-ai", q: "Title: Interstellar\nGenre: Science Fiction, Drama\nOverview: Astronauts travel through wormholes across space and time to save human race." },
-  { label: "⚔️ Shonen Anime", path: "/anime-ai", q: "Title: Demon Slayer\nGenre: Action, Supernatural\nOverview: A boy becomes a demon slayer after his family is slaughtered and his sister transformed." },
-  { label: "🕰️ Mind-Bending Mystery", path: "/webseries-ai", q: "Title: Dark\nGenre: Mystery, Sci-Fi\nOverview: Secret time loops and generational conspiracies unfold in a shadowy forest town." },
-  { label: "🌆 Cyberpunk Noir", path: "/movie-ai", q: "Title: Blade Runner 2049\nGenre: Science Fiction, Mystery\nOverview: Futuristic detective discovers a secret that threatens the balance between humans and replicants." },
-  { label: "🎨 Visual Poster Search", path: "/poster-ai", q: "" }
+const architectureSteps = [
+  {
+    step: "01",
+    icon: Film,
+    title: "Natural Language Input",
+    desc: "Describe what you loved: \"A quiet psychological thriller about an isolated research station.\""
+  },
+  {
+    step: "02",
+    icon: Sparkles,
+    title: "Vector Embedding Space",
+    desc: "Our neural model projects your query into 384-dimensional semantic space, capturing subtext and mood."
+  },
+  {
+    step: "03",
+    icon: Target,
+    title: "Curated Precision",
+    desc: "Receive ranked suggestions complete with posters, synopses, and relevance tailored to your taste."
+  }
 ];
 
 export function Home() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(0);
+  const [activeStep, setActiveStep] = useState(1);
 
   const handleLaunchPrompt = (item) => {
     navigate(item.route, { state: { prefill: item.prompt } });
@@ -82,18 +95,16 @@ export function Home() {
 
   return (
     <main className="home-v2">
-      {/* Glow Orbs in Background */}
       <div className="home-glow glow-primary" />
       <div className="home-glow glow-cyan" />
       <div className="home-glow glow-center" />
 
-      {/* HERO SECTION */}
       <section className="hero-v2">
         <div className="hero-v2-container">
           <div className="hero-v2-left">
             <div className="hero-pill-badge">
               <Sparkles size={14} className="badge-sparkle" />
-              <span>Next-Gen Semantic Entertainment Engine</span>
+              <span>Semantic Entertainment Engine</span>
               <span className="badge-live">v2.5</span>
             </div>
 
@@ -103,48 +114,20 @@ export function Home() {
             </h1>
 
             <p className="hero-v2-description">
-              Move beyond basic genre filters. CinemaMind analyzes story semantics, emotional tones, and visual tropes across millions of movies, anime, and series to find your exact next obsession.
+              Move beyond rigid genre tags. CinemaMind analyzes story semantics, emotional tone, and visual composition across 1M+ films, anime, and series.
             </p>
-
-            {/* Quick Inspiration Chips */}
-            <div className="hero-quick-prompts">
-              <span className="quick-prompt-label">Quick AI Presets:</span>
-              <div className="quick-chips-wrap">
-                {quickTasteChips.map((chip, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="taste-chip"
-                    onClick={() => {
-                      if (chip.q) {
-                        navigate(chip.path, { state: { prefill: chip.q } });
-                      } else {
-                        navigate(chip.path);
-                      }
-                    }}
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className="hero-cta-group">
               <Link to="/movie-ai" className="btn-hero-primary">
                 <Film size={18} />
-                <span>Explore Movie AI</span>
+                <span>Start Discovery</span>
                 <ArrowRight size={18} />
               </Link>
 
-              <Link to="/anime-ai" className="btn-hero-secondary">
-                <Popcorn size={18} />
-                <span>Anime AI</span>
-              </Link>
-
-              <Link to="/poster-ai" className="btn-hero-ghost">
-                <Image size={18} />
-                <span>Poster Vision</span>
-              </Link>
+              <a href="#how-it-works" className="btn-hero-secondary">
+                <Compass size={18} />
+                <span>How It Works</span>
+              </a>
             </div>
 
             <div className="hero-trust-bar">
@@ -154,7 +137,7 @@ export function Home() {
               </div>
               <div className="trust-item">
                 <Check size={14} className="trust-check" />
-                <span>Semantic Embeddings</span>
+                <span>384-Dim Embeddings</span>
               </div>
               <div className="trust-item">
                 <Check size={14} className="trust-check" />
@@ -163,12 +146,8 @@ export function Home() {
             </div>
           </div>
 
-          {/* Hero Visual Display */}
           <div className="hero-v2-right">
             <div className="hero-card-display">
-              <div className="hero-card-glow" />
-
-              {/* Interactive Showcase Card */}
               <div className="interactive-spotlight-card">
                 <div className="spotlight-header">
                   <div className="spotlight-badge">
@@ -176,12 +155,12 @@ export function Home() {
                     <span>AI CURATED SPOTLIGHT</span>
                   </div>
                   <div className="spotlight-rating">
-                    <Star size={14} fill="#eab308" className="star-gold" />
+                    <Star size={14} fill="#fbbf24" className="star-gold" />
                     <span>{trendingShowcase[activeTab].rating}</span>
                   </div>
                 </div>
 
-                <div className="spotlight-image-container">
+                <div className="spotlight-image-container" key={`img-${activeTab}`}>
                   <img
                     src={trendingShowcase[activeTab].image}
                     alt={trendingShowcase[activeTab].title}
@@ -191,7 +170,7 @@ export function Home() {
                   <span className="spotlight-tag">{trendingShowcase[activeTab].tag}</span>
                 </div>
 
-                <div className="spotlight-body">
+                <div className="spotlight-body" key={`body-${activeTab}`}>
                   <div className="spotlight-meta">
                     <span className="spotlight-year">{trendingShowcase[activeTab].year}</span>
                     <span className="meta-dot">•</span>
@@ -213,11 +192,11 @@ export function Home() {
                   </div>
                 </div>
 
-                {/* Tabs to switch hero card */}
                 <div className="spotlight-tab-bar">
                   {trendingShowcase.map((item, idx) => (
                     <button
                       key={item.title}
+                      type="button"
                       className={`spotlight-tab-btn ${activeTab === idx ? "active" : ""}`}
                       onClick={() => setActiveTab(idx)}
                     >
@@ -227,14 +206,13 @@ export function Home() {
                 </div>
               </div>
 
-              {/* Floating micro widgets */}
               <div className="floating-metric-card metric-left">
                 <div className="metric-icon-box">
                   <Target size={18} />
                 </div>
                 <div>
                   <strong>99.4% Match</strong>
-                  <span>High semantic relevance</span>
+                  <span>Semantic vector precision</span>
                 </div>
               </div>
 
@@ -243,8 +221,8 @@ export function Home() {
                   <TrendingUp size={18} />
                 </div>
                 <div>
-                  <strong>Box Office AI</strong>
-                  <span>Financial success model</span>
+                  <strong>FAISS Engine</strong>
+                  <span>Memory-mapped retrieval</span>
                 </div>
               </div>
             </div>
@@ -252,130 +230,91 @@ export function Home() {
         </div>
       </section>
 
-      {/* STATS STRIP */}
       <section className="stats-strip">
         <div className="stats-strip-container">
           <div className="stat-strip-box">
-            <div className="stat-strip-num">1,000,000+</div>
-            <div className="stat-strip-label">Movies & Content Profiles</div>
+            <div className="stat-strip-num">1,000,590</div>
+            <div className="stat-strip-label">Movies & Story Profiles</div>
           </div>
           <div className="stat-strip-divider" />
           <div className="stat-strip-box">
-            <div className="stat-strip-num">176,000+</div>
-            <div className="stat-strip-label">Anime & Manga Series</div>
+            <div className="stat-strip-num">136,391</div>
+            <div className="stat-strip-label">Anime & Manga Works</div>
           </div>
           <div className="stat-strip-divider" />
           <div className="stat-strip-box">
-            <div className="stat-strip-num">50,000+</div>
-            <div className="stat-strip-label">Vectorized Poster Embeddings</div>
+            <div className="stat-strip-num">49,990</div>
+            <div className="stat-strip-label">Poster Vision Vectors</div>
           </div>
           <div className="stat-strip-divider" />
           <div className="stat-strip-box">
-            <div className="stat-strip-num">&lt; 350ms</div>
-            <div className="stat-strip-label">Average Inference Speed</div>
+            <div className="stat-strip-num">45,213</div>
+            <div className="stat-strip-label">Web Series Catalog</div>
           </div>
         </div>
       </section>
 
-      {/* CORE CAPABILITIES GRID */}
       <section className="capabilities-section">
         <div className="section-head text-center">
           <div className="eyebrow-pill">
             <Layers size={13} />
-            <span>INTELLIGENT SUITE</span>
+            <span>DISCOVERY WORLDS</span>
           </div>
-          <h2>Everything You Need To Master Cinema</h2>
-          <p>Whether finding an obscure masterpiece, predicting box office returns, or breaking down film sentiment.</p>
+          <h2>Four Dedicated Discovery Engines</h2>
+          <p>Jump straight into Movies, Anime, Web Series, or Poster Vision. Access predictive NLP & financial models anytime via AI Studio in the top bar.</p>
         </div>
 
         <div className="capabilities-grid">
-          {/* Card 1 */}
           <div className="cap-card" onClick={() => navigate("/movie-ai")}>
-            <div className="cap-card-glow" />
             <div className="cap-icon-box violet">
               <Film size={24} />
             </div>
             <h3>Movie Semantic Discovery</h3>
-            <p>Input your favorite storyline, themes, or narrative twists. Our AI uncovers films with matching narrative DNA.</p>
+            <p>Input your favorite storyline, themes, or twists. Uncover films sharing matching narrative DNA.</p>
             <div className="cap-link">
-              <span>Try Movie AI</span>
+              <span>Open Movie AI</span>
               <ArrowRight size={15} />
             </div>
           </div>
 
-          {/* Card 2 */}
           <div className="cap-card" onClick={() => navigate("/anime-ai")}>
-            <div className="cap-card-glow" />
             <div className="cap-icon-box cyan">
               <Popcorn size={24} />
             </div>
             <h3>Anime & Manga Intelligence</h3>
-            <p>Discover gems across shonen, seinen, psychological thrillers, and wholesome slice-of-life anime series.</p>
+            <p>Discover gems across shonen, seinen, psychological thrillers, and supernatural worlds.</p>
             <div className="cap-link">
-              <span>Try Anime AI</span>
+              <span>Open Anime AI</span>
               <ArrowRight size={15} />
             </div>
           </div>
 
-          {/* Card 3 */}
           <div className="cap-card" onClick={() => navigate("/webseries-ai")}>
-            <div className="cap-card-glow" />
             <div className="cap-icon-box emerald">
               <Tv size={24} />
             </div>
             <h3>Web Series Recommender</h3>
-            <p>Never get stuck with a boring cliffhanger. Find multi-season television shows tailored to your viewing taste.</p>
+            <p>Find gripping multi-season television shows tailored to your pacing and mystery taste.</p>
             <div className="cap-link">
-              <span>Try Series AI</span>
+              <span>Open Series AI</span>
               <ArrowRight size={15} />
             </div>
           </div>
 
-          {/* Card 4 */}
           <div className="cap-card" onClick={() => navigate("/poster-ai")}>
-            <div className="cap-card-glow" />
             <div className="cap-icon-box pink">
               <Image size={24} />
             </div>
             <h3>Poster Vision Search</h3>
-            <p>Upload any movie poster or artwork. Computer vision models map colors, typography, and mood to similar films.</p>
+            <p>Upload any movie poster or artwork. MobileNetV2 maps aesthetic composition to matching films.</p>
             <div className="cap-link">
-              <span>Try Poster Vision</span>
-              <ArrowRight size={15} />
-            </div>
-          </div>
-
-          {/* Card 5 */}
-          <div className="cap-card" onClick={() => navigate("/movie-revenue")}>
-            <div className="cap-card-glow" />
-            <div className="cap-icon-box amber">
-              <DollarSign size={24} />
-            </div>
-            <h3>Box Office Revenue AI</h3>
-            <p>Simulate movie budgets, runtimes, release months, and popularity metrics to predict potential box office revenue.</p>
-            <div className="cap-link">
-              <span>Launch Financial Lab</span>
-              <ArrowRight size={15} />
-            </div>
-          </div>
-
-          {/* Card 6 */}
-          <div className="cap-card" onClick={() => navigate("/movie-review-analysis")}>
-            <div className="cap-card-glow" />
-            <div className="cap-icon-box blue">
-              <Sparkles size={24} />
-            </div>
-            <h3>Sentiment & Review NLP</h3>
-            <p>Run audience critique through sentiment analysis models to gauge genuine public perception and emotion.</p>
-            <div className="cap-link">
-              <span>Analyze Sentiment</span>
+              <span>Open Poster Vision</span>
               <ArrowRight size={15} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
       <section className="how-it-works-v2" id="how-it-works">
         <div className="section-head text-center">
           <div className="eyebrow-pill">
@@ -383,70 +322,40 @@ export function Home() {
             <span>THE ARCHITECTURE</span>
           </div>
           <h2>How CinemaMind Understands Your Taste</h2>
-          <p>Traditional algorithms look at simple tags. CinemaMind extracts deep thematic context.</p>
+          <p>Tap any stage below to inspect how neural search processes your request.</p>
         </div>
 
         <div className="workflow-grid">
-          <div className="workflow-step">
-            <div className="step-badge">01</div>
-            <div className="step-icon-wrap">
-              <Film size={26} />
-            </div>
-            <h4>Natural Language Input</h4>
-            <p>Describe what you loved: "A quiet psychological thriller about an isolated research station in the arctic."</p>
-          </div>
-
-          <div className="workflow-arrow-wrap">
-            <ArrowRight size={22} className="workflow-connector" />
-          </div>
-
-          <div className="workflow-step">
-            <div className="step-badge">02</div>
-            <div className="step-icon-wrap">
-              <Sparkles size={26} />
-            </div>
-            <h4>Vector Embedding Space</h4>
-            <p>Our neural model projects your query into high-dimensional semantic space, capturing subtext and tone.</p>
-          </div>
-
-          <div className="workflow-arrow-wrap">
-            <ArrowRight size={22} className="workflow-connector" />
-          </div>
-
-          <div className="workflow-step">
-            <div className="step-badge">03</div>
-            <div className="step-icon-wrap">
-              <Target size={26} />
-            </div>
-            <h4>Curated Precision</h4>
-            <p>Receive ranked suggestions complete with posters, synopses, and relevance matching your emotional taste.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* CALL TO ACTION BANNER */}
-      <section className="cta-banner">
-        <div className="cta-inner">
-          <div className="cta-glow" />
-          <div className="cta-badge">
-            <Sparkles size={14} />
-            <span>Ready for your next cinema adventure?</span>
-          </div>
-          <h2>Stop Wasting 45 Minutes Deciding What To Watch</h2>
-          <p>Experience the most intuitive, beautiful entertainment discovery platform built for true film and anime lovers.</p>
-
-          <div className="cta-buttons">
-            <Link to="/movie-ai" className="btn-hero-primary">
-              <span>Start Exploring Now</span>
-              <ArrowRight size={18} />
-            </Link>
-            <Link to="/dashboard" className="btn-hero-secondary">
-              <span>View AI Dashboard</span>
-            </Link>
-          </div>
+          {architectureSteps.map((item, idx) => {
+            const StepIcon = item.icon;
+            return (
+              <div key={item.step} style={{ display: "contents" }}>
+                <div
+                  className={`workflow-step ${activeStep === idx ? "active-step" : ""}`}
+                  onClick={() => setActiveStep(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setActiveStep(idx);
+                  }}
+                >
+                  <div className="step-badge">{item.step}</div>
+                  <div className="step-icon-wrap">
+                    <StepIcon size={26} />
+                  </div>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </div>
+                {idx < architectureSteps.length - 1 && (
+                  <div className="workflow-arrow-wrap">
+                    <ArrowRight size={22} className="workflow-connector" />
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </main>
   );
 }
-
